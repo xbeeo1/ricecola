@@ -1,0 +1,27 @@
+<odoo>
+    <template id="report_saleorder_document_inherit_total_qty"
+              inherit_id="sale.report_saleorder_document">
+
+        <xpath expr="//div[@name='signature']" position="after">
+
+            <div>
+                <p>
+                    <strong>Total Quantity:</strong>
+                    <strong>
+
+                        <t t-set="current_quantity" t-value="0"/>
+                        <t t-foreach="lines_to_report" t-as="line">
+                            <t t-set="current_quantity"
+                               t-value="current_quantity + line.product_uom_qty"/>
+                        </t>
+
+                        <span t-esc="current_quantity"/>
+
+                    </strong>
+                </p>
+            </div>
+
+        </xpath>
+
+    </template>
+</odoo>
